@@ -47,18 +47,29 @@ export const config = {
   // Sauce Labs platform configurator - a great tool to configure your capabilities:
   // https://saucelabs.com/platform/platform-configurator
   //
-  capabilities: [
-    process.argv.includes("--headless")
-      ? {
-          browserName: "chrome", // or 'chromium'
-          "goog:chromeOptions": {
-            args: ["headless", "disable-gpu"],
-          },
-        }
-      : {
-          browserName: "chrome",
-        },
-  ],
+ capabilities: [{
+  browserName: 'chrome',
+  'goog:chromeOptions': {
+    args: [
+      '--disable-save-password-bubble',
+      '--disable-notifications',
+      '--disable-infobars',
+      '--disable-features=PasswordLeakDetection',
+      '--disable-features=PasswordManagerOnboarding',
+      '--disable-features=AutofillServerCommunication',
+      '--disable-features=PasswordCheck',
+      '--disable-features=PasswordImport',
+      '--disable-features=PasswordGeneration',
+      '--disable-features=AutofillAssistant'
+    ],
+    prefs: {
+      credentials_enable_service: false,
+      'profile.password_manager_enabled': false,
+      'profile.password_manager_leak_detection': false,
+      'profile.default_content_setting_values.notifications': 2
+    }
+  }
+}],
 
   //
   // ===================
@@ -130,12 +141,21 @@ export const config = {
   // Test reporter for stdout.
   // The only one supported by default is 'dot'
   // see also: https://webdriver.io/docs/dot-reporter
-  reporters: ["spec"],
+  reporters: [
+    'spec',
+    ['html-nice', {
+      outputDir: './reports/html',
+      filename: 'report.html',
+      reportTitle: 'Test Report',
+    }]
+  ],
 
   // If you are using Cucumber you need to specify the location of your step definitions.
   cucumberOpts: {
     // <string[]> (file/dir) require files before executing features
-    require: ["./features/step-definitions/*.js"],
+ require: [
+   "./features/step-definitions/*.js",
+],
     // <boolean> show full backtrace for errors
     backtrace: false,
     // <string[]> ("extension:module") require files with the given EXTENSION after requiring MODULE (repeatable)

@@ -1,12 +1,18 @@
-import { When, Then } from "@cucumber/cucumber";
+import { Given, When, Then } from "@wdio/cucumber-framework";
 import { expect } from "@wdio/globals";
-import inputsPage from "../pageobjects/inputs.page.js";
+import InputsPage from "../pageobjects/inputs.page.js";
+
+Given(/^I am on the inputs page$/, async function () {
+  await browser.url("https://the-internet.herokuapp.com/inputs");
+});
 
 When(/^I enter "(\d+)"$/, async function (num) {
   this.num = num;
-  await inputsPage.set(num);
+  await InputsPage.set(num);
 });
 
 Then(/^The input value should be the number I entered$/, async function () {
-  expect(await inputsPage.elements.input()).toHaveValue(this.num);
+  const value = await InputsPage.getValue();
+
+  expect(Number(value)).toBe(Number(this.num));
 });
