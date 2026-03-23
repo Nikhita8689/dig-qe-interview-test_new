@@ -1,3 +1,4 @@
+
 import { $ } from '@wdio/globals'
 import Page from './page.js';
 
@@ -8,9 +9,9 @@ class SecurePage extends Page {
     /**
      * define selectors using getter methods
      */
-    get flashAlert () {
-        return $('#flash');
-    }
+    get flashAlert() {
+  return $('.flash'); 
+}
 }
 
 export default new SecurePage();

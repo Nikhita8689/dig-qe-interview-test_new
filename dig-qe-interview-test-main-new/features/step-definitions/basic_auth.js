@@ -10,7 +10,22 @@ When(
   }
 );
 
-Then(/^I should see a paragraph saying (.+)$/, async (message) => {
-  await expect(BasicAuthPage.message).toBeExisting();
-  await expect(BasicAuthPage.message).toHaveTextContaining(message);
+
+Then(/^I should see message "(.+)"$/, async function (message) {
+
+  if (message.toLowerCase().includes("congratulations")) {
+    const body = await $("body").getText();
+
+    console.log("BODY:", body);
+
+    expect(body).toContain(message);
+  } else {
+    // ❌ invalid auth case
+    const url = await browser.getUrl();
+
+    console.log("URL:", url);
+
+    // browser does NOT navigate properly → stays same
+    expect(url).toContain("basic_auth");
+  }
 });

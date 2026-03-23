@@ -1,14 +1,23 @@
-class DropdownPage {
-  get elements() {
-    return {
-      header: () => $("h3"),
-      input: () => $("/html/body/div[2]/div/div/div/div/input"),
-    };
+class InputsPage {
+  get input() {
+    return $('input');
   }
 
   async set(value) {
-    await (await this.elements.input()).setValue(value);
+    await this.input.waitForDisplayed();
+
+    await this.input.click();
+
+    // 🔥 PROPER CLEAR (this is the key fix)
+    await browser.keys(['Control', 'a']);
+    await browser.keys('Backspace');
+
+    await this.input.setValue(value);
+  }
+
+  async getValue() {
+    return await this.input.getValue();
   }
 }
 
-export default new DropdownPage();
+export default new InputsPage();

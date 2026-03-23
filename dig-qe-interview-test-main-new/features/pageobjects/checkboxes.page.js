@@ -1,14 +1,22 @@
 class CheckboxesPage {
-  get elements() {
-    return {
-      header: () => $("h3"),
-      checkbox: (num) => $(`input:nth-child(${num})`),
-    };
+
+  get checkboxes() {
+    return $$('input[type="checkbox"]');
   }
 
-  async select(num) {
-    const checkbox = await this.elements.checkbox(num);
-    await checkbox.click();
+  async select(index) {
+    const checkbox = (await this.checkboxes)[index - 1];
+
+    await checkbox.waitForDisplayed();
+
+    if (!(await checkbox.isSelected())) {
+      await checkbox.click();
+    }
+  }
+
+  async isChecked(index) {
+    const checkbox = (await this.checkboxes)[index - 1];
+    return await checkbox.isSelected();
   }
 }
 
